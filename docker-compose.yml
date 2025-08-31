@@ -1,0 +1,14 @@
+
+
+services:
+  api:
+    container_name: api-cade-meu-time
+    build: .
+    environment:
+      - WATCHFILES_FORCE_POLLING=1
+      - DEBUG=1
+    volumes:
+      - ./app:/code/app
+    ports:
+      - "8008:80"
+    restart: on-failure
